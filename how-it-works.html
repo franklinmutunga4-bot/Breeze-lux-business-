@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works | Breeze Lux</title>
+
+  <style>
+    :root {
+      --bg: #574d50;
+      --navy: #0b2545;
+      --aqua: #7fd8d0;
+      --teal: #13677a;
+      --white: #ffffff;
+      --text-dark: #3a3335;
+      --muted: #6b6265;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f1f2;
+      color: var(--text-dark);
+    }
+
+    .page-header {
+      background: var(--bg);
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .page-header .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .back-link {
+      color: var(--aqua);
+      text-decoration: none;
+      font-size: 0.95rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--white);
+      border: none;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lang-btn.is-active {
+      background: var(--aqua);
+      color: var(--navy);
+    }
+
+    .steps-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 2rem;
+    }
+
+    .steps-eyebrow {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.6rem;
+    }
+
+    .steps-wrap h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+
+    .steps-intro {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      align-items: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid #e0dadd;
+    }
+
+    .step:last-of-type {
+      border-bottom: none;
+    }
+
+    .step-photo {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: 50% 100%;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .step-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.1em;
+    }
+
+    .step h2 {
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin: 0.3rem 0 0.7rem;
+    }
+
+    .step p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .cta {
+      max-width: 900px;
+      margin: 1rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .cta-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      background: var(--aqua);
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    @media (min-width: 768px) {
+      .step {
+        grid-template-columns: 340px 1fr;
+        gap: 2.5rem;
+        padding: 2.5rem 0;
+      }
+
+      .step-photo {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <a href="index.html" class="logo">Breeze Lux</a>
+    <div class="header-right">
+      <a href="index.html" class="back-link" data-sw="← Rudi kwenye tovuti">← Back to site</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="sw">SW</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="steps-wrap">
+    <span class="steps-eyebrow" data-sw="Mchakato wetu">Our process</span>
+    <h1 data-sw="Jinsi Inavyofanya Kazi">How It Works</h1>
+    <p class="steps-intro" data-sw="Kupata nguo zako safi na nadhifu hakujawahi kuwa rahisi.">Getting your laundry fresh and clean has never been easier.</p>
+
+    <article class="step">
+      <img class="step-photo" src="step-1.jpg" alt="Booking a laundry pickup on a phone" data-sw-alt="Kuomba kuchukuliwa nguo kwenye simu" loading="lazy">
+      <div>
+        <span class="step-number" data-sw="HATUA 01">STEP 01</span>
+        <h2 data-sw="Omba Huduma Yako">Book Your Service</h2>
+        <p data-sw="Chagua huduma ya nguo unayohitaji, jaza maelezo yako na upange muda wa kuchukuliwa unaokufaa.">Choose the laundry service you need, fill in your details and schedule a convenient pickup time.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <img class="step-photo" src="step-2.jpg" alt="Breeze Lux team collecting laundry at the door" data-sw-alt="Timu ya Breeze Lux ikikusanya nguo mlangoni" loading="lazy">
+      <div>
+        <span class="step-number" data-sw="HATUA 02">STEP 02</span>
+        <h2 data-sw="Tunakusanya Nguo Zako">We Collect Your Laundry</h2>
+        <p data-sw="Timu yetu inakusanya nguo zako kutoka mahali pa kuchukulia unapopendelea.">Our team collects your clothes from your preferred pickup location.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <img class="step-photo" src="step-3.jpg" alt="Professional ironing and cleaning of garments" data-sw-alt="Kupiga pasi na kusafisha nguo kitaalamu" loading="lazy">
+      <div>
+        <span class="step-number" data-sw="HATUA 03">STEP 03</span>
+        <h2 data-sw="Usafishaji wa Kitaalamu">Professional Cleaning</h2>
+        <p data-sw="Tunaosha, kukausha, kupiga pasi au kusafisha kikavu vitu vyako kulingana na huduma uliyochagua.">We carefully wash, dry, iron or dry-clean your items according to the service selected.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <img class="step-photo" src="step-4.jpg" alt="Delivery of neatly folded fresh laundry" data-sw-alt="Upelekaji wa nguo safi zilizokunjwa vizuri" loading="lazy">
+      <div>
+        <span class="step-number" data-sw="HATUA 04">STEP 04</span>
+        <h2 data-sw="Nguo Safi Zinapelekwa">Fresh Laundry Delivered</h2>
+        <p data-sw="Nguo zako safi, nadhifu na zilizomalizika vizuri zinapelekwa mahali uliochagua.">Your clean, fresh and neatly finished clothes are delivered to your chosen location.</p>
+      </div>
+    </article>
+  </main>
+
+  <section class="cta">
+    <div class="cta-box">
+      <h2 data-sw="Weka oda yako ya kwanza leo">Book your first collection today</h2>
+      <a href="booking.html" class="cta-btn" data-sw="Omba Kuchukuliwa">Book a Pickup</a>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var textEls = document.querySelectorAll('[data-sw]');
+      var altEls = document.querySelectorAll('[data-sw-alt]');
+      var buttons = document.querySelectorAll('[data-set-lang]');
+
+      // Save the English text before anything changes
+      textEls.forEach(function (el) { el.dataset.en = el.textContent.trim(); });
+      altEls.forEach(function (el) { el.dataset.enAlt = el.alt; });
+
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        textEls.forEach(function (el) {
+          el.textContent = lang === 'sw' ? el.dataset.sw : el.dataset.en;
+        });
+        altEls.forEach(function (el) {
+          el.alt = lang === 'sw' ? el.dataset.swAlt : el.dataset.enAlt;
+        });
+        buttons.forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.setLang === lang);
+        });
+        try { localStorage.setItem('breezeLang', lang); } catch (e) {}
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.dataset.setLang); });
+      });
+
+      // Remember the language chosen on the main site
+      var saved = null;
+      try { saved = localStorage.getItem('breezeLang'); } catch (e) {}
+      if (saved === 'sw') setLang('sw');
+
+      // Photo effect, skipped for visitors who prefer less motion
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var photos = [].slice.call(document.querySelectorAll('.step-photo'));
+      var ticking = false;
+
+      function update() {
+        var vh = window.innerHeight;
+        photos.forEach(function (img) {
+          var r = img.getBoundingClientRect();
+          var progress = (vh - r.top) / (vh + r.height);
+          progress = Math.min(Math.max(progress, 0), 1);
+          img.style.objectPosition = '50% ' + (100 - progress * 100) + '%';
+        });
+        ticking = false;
+      }
+
+      function request() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      window.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', request);
+      update();
+    })();
+  </script>
+
+</body>
+</html>

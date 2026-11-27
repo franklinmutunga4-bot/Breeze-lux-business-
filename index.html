@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breeze Lux</title>
+
+  <style>
+    :root {
+      --bg: #574d50;
+      --white: #ffffff;
+      --text-dark: #3a3335;
+      --aqua: #7fd8d0;
+      --navy: #0b2545;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+    }
+
+    /* ---------- Top utility bar ---------- */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.25rem;
+    }
+
+    .top-contact {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .top-contact svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .top-contact:hover,
+    .top-contact:active {
+      color: var(--aqua);
+    }
+
+    .top-contact:hover svg,
+    .top-contact:active svg {
+      stroke: var(--aqua);
+    }
+
+    .contact-wrap {
+      position: relative;
+    }
+
+    .lang-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    /* ---------- Main bar ---------- */
+    .main-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem 1rem;
+    }
+
+    .menu-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu-icon {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 0.3rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu-icon span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+    }
+
+    .menu-icon:hover span,
+    .menu-icon:active span {
+      background: var(--aqua);
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      text-decoration: none;
+      margin-left: -60px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .main-icons {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .icon-btn {
+      display: block;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-btn svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .icon-btn:hover svg,
+    .icon-btn:active svg {
+      stroke: var(--aqua);
+    }
+
+    /* ---------- Custom language dropdown ---------- */
+    .lang-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      background: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 8px;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lang-icon,
+    .lang-arrow {
+      flex-shrink: 0;
+      stroke: var(--text-dark);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .lang-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .lang-arrow {
+      width: 18px;
+      height: 18px;
+    }
+
+    .lang-trigger .lang-current {
+      flex: 1;
+    }
+
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      z-index: 200;
+    }
+
+    .lang-menu a {
+      display: block;
+      padding: 0.85rem 1rem;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-bottom: 1px solid #ececec;
+    }
+
+    .lang-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .lang-menu a:hover,
+    .lang-menu a:active {
+      background: #eaf8f6;
+    }
+
+    .lang-wrap:has(.menu-toggle:checked) .lang-menu {
+      display: block;
+    }
+
+    /* ---------- Contact dropdown ---------- */
+    .contact-menu {
+      display: block;
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      left: 0;
+      min-width: 200px;
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      z-index: 200;
+    }
+
+    .contact-menu a {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      border-bottom: 1px solid #ececec;
+    }
+
+    .contact-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .contact-menu a:hover,
+    .contact-menu a:active {
+      background: #eaf8f6;
+      color: var(--bg);
+    }
+
+    .contact-menu svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--bg);
+      flex-shrink: 0;
+    }
+
+    /* Paper-unroll animation for the Contact and Language windows */
+    .contact-menu,
+    .lang-menu {
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      clip-path: polygon(45% 0%, 55% 0%, 55% 0%, 45% 0%);
+      transform: perspective(700px) rotateX(-22deg) translateY(-14px) scale(0.94);
+      transform-origin: top center;
+      transition:
+        clip-path 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.35s ease,
+        visibility 0s linear 0.7s;
+    }
+
+    .contact-menu {
+      transform-origin: top left;
+    }
+
+    .contact-wrap .menu-toggle:checked ~ .contact-menu,
+    .lang-wrap .menu-toggle:checked ~ .lang-menu {
+      opacity: 1;
+      visibility: visible;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+      transform: perspective(700px) rotateX(0deg) translateY(0) scale(1);
+      transition:
+        clip-path 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.35s ease,
+        visibility 0s;
+    }
+
+    .contact-menu a,
+    .lang-menu a {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.3s ease;
+    }
+
+    .contact-wrap .menu-toggle:checked ~ .contact-menu a,
+    .lang-wrap .menu-toggle:checked ~ .lang-menu a {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.4s ease 0.2s, transform 0.5s cubic-bezier(0.32, 0.72, 0, 1) 0.2s;
+    }
+
+    /* ---------- Left slide-in drawer, below the header ---------- */
+    .mobile-menu {
+      display: block;
+      position: fixed;
+      top: 110px;
+      left: 0;
+      bottom: 0;
+      width: 80%;
+      max-width: 320px;
+      height: calc(100vh - 110px);
+      height: calc(100dvh - 110px);
+      padding: 1.5rem 1.5rem 2rem;
+      background: var(--bg);
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 8px 0 30px rgba(0, 0, 0, 0.3);
+      transform: translateX(-100%);
+      transition: transform 0.35s ease;
+      overflow-y: auto;
+      z-index: 50;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.8rem 0;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a:active {
+      color: var(--aqua);
+    }
+
+    .mobile-menu .mobile-book {
+      margin-top: 1rem;
+      text-align: center;
+      background: var(--aqua);
+      color: var(--navy);
+      border-radius: 999px;
+      border-bottom: none;
+      font-weight: 600;
+    }
+
+    .menu-toggle:checked ~ .mobile-menu {
+      transform: translateX(0);
+    }
+
+    #search-toggle:checked ~ .mobile-menu,
+    #account-toggle:checked ~ .mobile-menu,
+    #contact-toggle:checked ~ .mobile-menu,
+    #lang-toggle:checked ~ .mobile-menu {
+      transform: translateX(-100%);
+    }
+
+    /* ---------- Search box ---------- */
+    .search-panel,
+    .account-panel {
+      display: none;
+      padding: 0 1.25rem 1.2rem;
+    }
+
+    .search-panel {
+      display: block;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 0.6rem 1.25rem 0.4rem;
+      visibility: hidden;
+      transition: visibility 0s linear 0.7s;
+    }
+
+    #search-toggle:checked ~ .search-panel {
+      visibility: visible;
+      transition: visibility 0s;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--text-dark);
+      font-size: 1rem;
+      outline: none;
+      transform-origin: calc(100% - 14px) 50%;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+
+    #search-toggle:checked ~ .search-panel .search-input {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .search-input:focus {
+      box-shadow: 0 0 0 2px var(--aqua);
+    }
+
+    /* ---------- Account panel ---------- */
+    #account-toggle:checked ~ .account-panel {
+      display: block;
+    }
+
+    .account-panel {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .account-title {
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .account-btn {
+      display: block;
+      text-align: center;
+      padding: 0.75rem;
+      margin-bottom: 0.6rem;
+      border: 1px solid var(--white);
+      border-radius: 999px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .account-btn:hover {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .account-primary {
+      background: var(--aqua);
+      border-color: var(--aqua);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .account-link {
+      display: inline-block;
+      margin-top: 0.4rem;
+      color: var(--aqua);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Desktop ---------- */
+    @media (min-width: 768px) {
+      .top-bar {
+        padding: 0.9rem 2.5rem;
+      }
+
+      .main-bar {
+        padding: 0 2.5rem 1rem;
+      }
+
+      .lang-wrap {
+        max-width: 320px;
+      }
+
+      .menu-icon {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: none !important;
+      }
+
+      .search-panel,
+      .account-panel {
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+      }
+    }
+
+    section[id] {
+      scroll-margin-top: 90px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 9rem 1.25rem 4rem;
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 37, 69, 0.7);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--aqua);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      opacity: 0.9;
+      max-width: 560px;
+      margin: 0 auto 2.2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .hero-btn {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-btn-primary {
+      background: var(--aqua);
+      color: var(--navy);
+    }
+
+    .hero-btn-primary:hover {
+      background: var(--white);
+    }
+
+    .hero-btn-outline {
+      border: 1.5px solid var(--white);
+      color: var(--white);
+    }
+
+    .hero-btn-outline:hover {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    @media (min-width: 768px) {
+      .hero-buttons {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .hero-btn {
+        width: auto;
+      }
+    }
+
+    /* Hero entrance animation */
+    @keyframes heroRise {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-eyebrow,
+    .hero h1,
+    .hero-subtitle,
+    .hero-buttons {
+      opacity: 0;
+      animation: heroRise 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .hero-eyebrow {
+      animation-delay: 0.2s;
+    }
+
+    .hero h1 {
+      animation-delay: 0.45s;
+    }
+
+    .hero-subtitle {
+      animation-delay: 0.7s;
+    }
+
+    .hero-buttons {
+      animation-delay: 0.95s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-eyebrow,
+      .hero h1,
+      .hero-subtitle,
+      .hero-buttons {
+        animation: none;
+        opacity: 1;
+      }
+
+      .contact-menu,
+      .lang-menu,
+      .contact-menu a,
+      .lang-menu a {
+        transition: none;
+      }
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq {
+      background: #f4f1f2;
+      padding: 4rem 1.25rem;
+      font-family: Arial, sans-serif;
+      color: var(--text-dark);
+    }
+
+    .faq-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-eyebrow {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #13677a;
+      margin-bottom: 0.6rem;
+    }
+
+    .faq h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      color: var(--navy);
+      margin-bottom: 2rem;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 1.1rem 3rem 1.1rem 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #13677a;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item[open] summary::after {
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .faq-item p {
+      padding: 0 1.25rem 1.2rem;
+      line-height: 1.6;
+      color: #6b6265;
+    }
+
+    .faq-item[open] p {
+      animation: faqOpen 0.4s ease;
+    }
+
+    @keyframes faqOpen {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---------- Services ---------- */
+    .services {
+      padding: 5rem 1.25rem;
+      background: #fff;
+      color: var(--text-dark);
+      font-family: Arial, sans-serif;
+    }
+
+    .services-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .services-heading {
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .services-eyebrow {
+      display: block;
+      margin-bottom: 0.7rem;
+      color: #13677a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .services h2 {
+      margin-bottom: 0.9rem;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+    }
+
+    .services-intro {
+      color: #6b6265;
+      line-height: 1.7;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .service-card {
+      overflow: hidden;
+      border-radius: 16px;
+      background: #f7f5f6;
+      box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 32px rgba(11, 37, 69, 0.13);
+    }
+
+    .service-card img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: 50% 100%;
+      background: #e8e3e5;
+    }
+
+    .service-card-content {
+      padding: 1.35rem;
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.65rem;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+    }
+
+    .service-card p {
+      margin-bottom: 1.1rem;
+      color: #6b6265;
+      line-height: 1.65;
+      font-size: 0.96rem;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #13677a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .service-link:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    @media (min-width: 620px) {
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .services {
+        padding: 6rem 2rem;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.2rem;
+      }
+
+      .service-card img {
+        height: 260px;
+      }
+
+      .service-card-content {
+        padding: 1.2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .service-card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+
+    <div class="top-bar">
+      <div class="contact-wrap">
+        <input type="checkbox" id="contact-toggle" class="menu-toggle">
+        <label for="contact-toggle" class="top-contact">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <polyline points="2,6 12,13 22,6"/>
+          </svg>
+          <span data-sw="Wasiliana">Contact</span>
+        </label>
+
+        <div class="contact-menu">
+          <a href="https://wa.me/254757711537" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/>
+              <path d="M8.5 9.5c.3 2 2 4.2 4.2 5.2l1.3-1.3 1.8.8-.6 1.6c-.3.6-1 .8-1.6.6-3.2-1-5.8-3.6-6.4-6.8-.2-.6 0-1.3.6-1.6l1.6-.6.8 1.8-1.7 1.3z"/>
+            </svg>
+            WhatsApp
+          </a>
+          <a href="https://t.me/yourusername" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24">
+              <path d="M21.5 4.5L2.8 11.7c-.8.3-.8 1.1 0 1.4l4.6 1.4 1.8 5.5c.2.6.9.8 1.4.4l2.6-2.1 4.8 3.5c.6.4 1.3.1 1.5-.6L23 5.7c.2-.8-.5-1.4-1.5-1.2z"/>
+            </svg>
+            Telegram
+          </a>
+          <a href="https://www.facebook.com/yourpage" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 8V6c0-.8.4-1.2 1.2-1.2H17V2h-2.8C11.4 2 10 3.5 10 6v2H8v3h2v11h4V11h2.6l.4-3H14z"/>
+            </svg>
+            Facebook
+          </a>
+          <a href="tel:+254757711537">
+            <svg viewBox="0 0 24 24">
+              <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+            </svg>
+            <span data-sw="Piga Simu">Call Us</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lang-wrap">
+        <input type="checkbox" id="lang-toggle" class="menu-toggle">
+        <label for="lang-toggle" class="lang-trigger">
+          <svg class="lang-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <ellipse cx="12" cy="12" rx="4" ry="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+          </svg>
+          <span class="lang-current">English (UK)</span>
+          <svg class="lang-arrow" viewBox="0 0 24 24">
+            <polyline points="6,9 12,15 18,9"/>
+          </svg>
+        </label>
+
+        <div class="lang-menu">
+          <a href="#" data-lang="English (UK)">English (UK)</a>
+          <a href="#" data-lang="English (US)">English (US)</a>
+          <a href="#" data-lang="Swahili">Swahili</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-bar">
+      <label for="menu-toggle" class="menu-icon" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <a href="#home" class="logo">Breeze Lux</a>
+
+      <div class="main-icons">
+        <label for="search-toggle" class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"/>
+          </svg>
+        </label>
+        <label for="account-toggle" class="icon-btn" aria-label="Account">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </label>
+      </div>
+    </div>
+
+    <input type="checkbox" id="search-toggle" class="menu-toggle">
+    <div class="search-panel">
+      <input type="search" class="search-input" placeholder="Search services, prices, FAQs..." data-sw-placeholder="Tafuta huduma, bei, maswali..." aria-label="Search">
+    </div>
+
+    <input type="checkbox" id="account-toggle" class="menu-toggle">
+    <div class="account-panel">
+      <p class="account-title" data-sw="Karibu Breeze Lux">Welcome to Breeze Lux</p>
+      <a href="#account" class="account-btn account-primary" data-sw="Ingia">Log In</a>
+      <a href="#account" class="account-btn" data-sw="Fungua Akaunti">Create Account</a>
+      <a href="#orders" class="account-link" data-sw="Fuatilia Oda Yako">Track an Order</a>
+    </div>
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <nav class="mobile-menu">
+      <a href="#home" data-sw="Nyumbani">Home</a>
+      <a href="#services" data-sw="Huduma">Services</a>
+      <a href="#pricing" data-sw="Bei">Pricing</a>
+      <a href="how-it-works.html" data-sw="Jinsi Inavyofanya Kazi">How It Works</a>
+      <a href="#reviews" data-sw="Maoni">Reviews</a>
+      <a href="#faq" data-sw="Maswali">FAQ</a>
+      <a href="feedback.html" data-sw="Maoni na Malalamiko">Feedback</a>
+      <a href="booking.html" class="mobile-book" data-sw="Omba Kuchukuliwa">Book a Pickup</a>
+    </nav>
+
+  </header>
+
+  <section id="home" class="hero">
+    <img class="hero-photo" src="hero.jpg" alt="Luxury folded laundry">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span class="hero-eyebrow" data-sw="Usafishaji wa Nguo wa Hali ya Juu na Kusafisha Kikavu">Premium Laundry &amp; Dry Cleaning</span>
+      <h1 data-sw="Nguo Safi, Nyumba Safi, Zinakurudia Ndani ya Saa 24">Fresh Clothes, Spotless Spaces, Back to You in 24 Hours</h1>
+      <p class="hero-subtitle" data-sw="Huduma bora kwa kila kitambaa, pamoja na kuchukua na kurudisha bure ndani ya jiji.">
+        Expert care for every fabric, with free pickup and delivery across the city.
+      </p>
+      <div class="hero-buttons">
+        <a href="booking.html" class="hero-btn hero-btn-primary" data-sw="Omba Kuchukuliwa">Book a Pickup</a>
+        <a href="#pricing" class="hero-btn hero-btn-outline" data-sw="Angalia Bei">See Prices</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="services-wrap">
+      <div class="services-heading">
+        <span class="services-eyebrow" data-sw="Tunachofanya">What we do</span>
+        <h2 data-sw="Huduma Bora kwa Kila Kitambaa">Care for Every Fabric</h2>
+        <p class="services-intro" data-sw="Kuanzia nguo za kila siku hadi nguo maridadi, Breeze Lux inarahisisha utunzaji wa nguo kwa kuchukua na kurudisha kwa urahisi.">
+          From everyday laundry to delicate garments, Breeze Lux makes clothing care
+          easier with convenient collection and delivery.
+        </p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card">
+          <img src="washing.jpg" alt="Fresh laundry being carefully washed" loading="lazy">
+          <div class="service-card-content">
+            <h3 data-sw="Osha na Kukunja">Wash &amp; Fold</h3>
+            <p data-sw="Nguo za kila siku zilizooshwa, kukaushwa na kukunjwa vizuri, tayari kurudi kabatini kwako.">Everyday clothes washed, dried and neatly folded, ready to go back into your wardrobe.</p>
+            <a class="service-link" href="booking.html"><span data-sw="Omba huduma hii">Book this service</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="dry-cleaning.jpg" alt="A carefully cleaned formal garment" loading="lazy">
+          <div class="service-card-content">
+            <h3 data-sw="Kusafisha Kikavu">Dry Cleaning</h3>
+            <p data-sw="Huduma maalum kwa suti, magauni na nguo nyingine zinazohitaji usafishaji mpole zaidi.">Special care for suits, dresses and other garments that need a gentler cleaning process.</p>
+            <a class="service-link" href="booking.html"><span data-sw="Omba huduma hii">Book this service</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="ironing.jpg" alt="A freshly pressed shirt" loading="lazy">
+          <div class="service-card-content">
+            <h3 data-sw="Kupiga Pasi">Ironing &amp; Pressing</h3>
+            <p data-sw="Pata nguo zako zikiwa nadhifu na zenye mwonekano mzuri kwa kupigwa pasi na kumalizia kitaalamu.">Get your clothes looking neat and presentable with professional pressing and finishing.</p>
+            <a class="service-link" href="booking.html"><span data-sw="Omba huduma hii">Book this service</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="bedding.jpg" alt="Clean and neatly arranged bed linen" loading="lazy">
+          <div class="service-card-content">
+            <h3 data-sw="Mashuka na Vitu vya Nyumbani">Bedding &amp; Household</h3>
+            <p data-sw="Onyesha upya vitu kama mashuka, vifuniko vya duvet, blanketi na vitambaa vingine vya nyumbani.">Freshen up items such as bedsheets, duvet covers, blankets and other household fabrics.</p>
+            <a class="service-link" href="booking.html"><span data-sw="Omba huduma hii">Book this service</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="faq-wrap">
+      <span class="faq-eyebrow" data-sw="Maswali">Questions</span>
+      <h2 data-sw="Maswali Yanayoulizwa Mara kwa Mara">Frequently Asked Questions</h2>
+
+      <details class="faq-item">
+        <summary data-sw="Inachukua muda gani?">How long does it take?</summary>
+        <p data-sw="Oda nyingi ziko tayari ndani ya saa 24. Kusafisha kikavu na vitu vikubwa vinaweza kuchukua hadi saa 48. Tutathibitisha muda tutakapokuwa unaomba huduma.">Most orders are ready within 24 hours. Dry cleaning and large items may take up to 48 hours. We'll confirm the timing when you book.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary data-sw="Je, mnatoa kuchukua na kurudisha bure?">Do you offer free pickup and delivery?</summary>
+        <p data-sw="Ndiyo. Tunakusanya na kurudisha vitu vyako bila gharama ya ziada ndani ya eneo letu la huduma.">Yes. We collect and return your items at no extra cost within our service area.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary data-sw="Mnahudumia maeneo gani?">Which areas do you cover?</summary>
+        <p data-sw="Kwa sasa tunahudumia maeneo makuu ya Nairobi. Wasiliana nasi kupitia WhatsApp kuangalia kama eneo lako linafikiwa.">We currently serve the main neighbourhoods of Nairobi. Contact us on WhatsApp to check whether your location is covered.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary data-sw="Ninalipaje?">How do I pay?</summary>
+        <p data-sw="Unaweza kulipa kwa M-Pesa, pesa taslimu ukipokea, au kadi. Maelezo ya malipo yatatolewa utakapothibitisha oda yako.">You can pay by M-Pesa, cash on delivery, or card. Payment details are shared when you confirm your booking.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary data-sw="Nisipokuwepo wakati wa kuchukuliwa je?">What if I'm not home at pickup time?</summary>
+        <p data-sw="Acha maelekezo wazi kwa mlinzi au jirani, au tutumie ujumbe ili tupange upya. Daima tutathibitisha kabla ya kuchukua.">Leave clear instructions with the guard or a neighbour, or message us to reschedule. We'll always confirm before collecting.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary data-sw="Mnashughulikia vitambaa maridadi au maalum?">Do you handle delicate or special fabrics?</summary>
+        <p data-sw="Ndiyo. Hariri, sufu, ngozi na nguo zilizopambwa kwa shanga zinapata uangalizi wa kipekee. Taja kitambaa unapoomba huduma ili tukitunze ipasavyo.">Yes. Silk, wool, leather, and beaded pieces get individual care. Mention the fabric when you book so we can treat it properly.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary data-sw="Vipi kama doa halitoki?">What if a stain doesn't come out?</summary>
+        <p data-sw="Tunatibu kila doa kabla ya kufua. Madoa mengine hayawezi kuondolewa kikamilifu, nasi tutakuambia kwa uwazi kabla ya kumaliza.">We treat every stain before washing. Some marks can't be fully removed, and we'll always tell you honestly before we finish.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary data-sw="Vipi kama kitu kimeharibika au kupotea?">What if an item gets damaged or lost?</summary>
+        <p data-sw="Tafadhali tuwasiliane ndani ya saa 48 baada ya kupokea. Tutachunguza na kulitatua, iwe kwa kukarabati au fidia.">Please contact us within 48 hours of delivery. We'll investigate and make it right, whether through repair or compensation.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary data-sw="Naweza kughairi au kubadilisha oda yangu?">Can I cancel or change my booking?</summary>
+        <p data-sw="Ndiyo, unaweza kughairi au kubadilisha oda yako bila malipo hadi saa 2 kabla ya kuchukuliwa.">Yes, you can cancel or change your booking free of charge up to 2 hours before pickup.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="book"></section>
+
+  <footer>© <span id="year"></span> Breeze Lux. All rights reserved.</footer>
+
+  <script>
+    (function () {
+      var toggles = document.querySelectorAll('.menu-toggle');
+
+      function closeAll() {
+        toggles.forEach(function (t) { t.checked = false; });
+      }
+
+      // When one window opens, close the others
+      toggles.forEach(function (t) {
+        t.addEventListener('change', function () {
+          if (t.checked) {
+            toggles.forEach(function (other) {
+              if (other !== t) other.checked = false;
+            });
+          }
+        });
+      });
+
+      // ----- Language switching (remembered across pages) -----
+      var langCurrent = document.querySelector('.lang-current');
+      var translatable = document.querySelectorAll('[data-sw]');
+      var placeholders = document.querySelectorAll('[data-sw-placeholder]');
+
+      // Save the English text once, before anything changes
+      translatable.forEach(function (el) { el.dataset.en = el.textContent.trim(); });
+      placeholders.forEach(function (el) { el.dataset.enPlaceholder = el.placeholder; });
+
+      function setLanguage(lang) {
+        document.documentElement.lang = lang;
+        translatable.forEach(function (el) {
+          el.textContent = lang === 'sw' ? el.dataset.sw : el.dataset.en;
+        });
+        placeholders.forEach(function (el) {
+          el.placeholder = lang === 'sw' ? el.dataset.swPlaceholder : el.dataset.enPlaceholder;
+        });
+        langCurrent.textContent = lang === 'sw' ? 'Swahili' : 'English (UK)';
+        try { localStorage.setItem('breezeLang', lang); } catch (e) {}
+      }
+
+      document.querySelectorAll('.lang-menu a').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          setLanguage(link.dataset.lang === 'Swahili' ? 'sw' : 'en');
+          closeAll();
+        });
+      });
+
+      // Restore the language chosen on any page
+      var saved = null;
+      try { saved = localStorage.getItem('breezeLang'); } catch (e) {}
+      if (saved === 'sw') setLanguage('sw');
+
+      // Close when tapping outside the open windows
+      document.addEventListener('click', function (e) {
+        if (e.target.classList.contains('menu-toggle')) return;
+        if (e.target.closest('label')) return;
+
+        if (e.target.closest('a')) closeAll();
+
+        if (!e.target.closest('.contact-wrap') &&
+            !e.target.closest('.lang-wrap') &&
+            !e.target.closest('.main-bar') &&
+            !e.target.closest('.mobile-menu') &&
+            !e.target.closest('.search-panel') &&
+            !e.target.closest('.account-panel')) {
+          closeAll();
+        }
+      });
+
+      // Close when the page scrolls
+      window.addEventListener('scroll', closeAll, { passive: true });
+
+      // Set the footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var photos = [].slice.call(document.querySelectorAll('.service-card img'));
+      var ticking = false;
+
+      function update() {
+        var vh = window.innerHeight;
+
+        photos.forEach(function (img) {
+          var r = img.getBoundingClientRect();
+          var progress = (vh - r.top) / (vh + r.height);
+          progress = Math.min(Math.max(progress, 0), 1);
+          img.style.objectPosition = '50% ' + (100 - progress * 100) + '%';
+        });
+
+        ticking = false;
+      }
+
+      function request() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      window.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', request);
+      update();
+    })();
+  </script>
+
+</body>
+</html>

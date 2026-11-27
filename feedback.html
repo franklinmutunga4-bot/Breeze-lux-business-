@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback | Breeze Lux</title>
+
+  <style>
+    :root {
+      --bg: #574d50;
+      --navy: #0b2545;
+      --aqua: #7fd8d0;
+      --white: #ffffff;
+      --text-dark: #3a3335;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f1f2;
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    .feedback-header {
+      background: var(--bg);
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .feedback-header .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .back-link {
+      color: var(--aqua);
+      text-decoration: none;
+      font-size: 0.95rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--white);
+      border: none;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lang-btn.is-active {
+      background: var(--aqua);
+      color: var(--navy);
+    }
+
+    .feedback-wrap {
+      max-width: 560px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .feedback-wrap h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feedback-intro {
+      color: #6b6265;
+      margin-bottom: 1.8rem;
+      line-height: 1.6;
+    }
+
+    .feedback-form {
+      background: var(--white);
+      padding: 1.8rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .field {
+      margin-bottom: 1.2rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--navy);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #d8d2d5;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fbfafa;
+    }
+
+    .field textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--aqua);
+      box-shadow: 0 0 0 2px var(--aqua);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.95rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--aqua);
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #6b6265;
+      margin-top: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="feedback-header">
+    <a href="index.html" class="logo">Breeze Lux</a>
+    <div class="header-right">
+      <a href="index.html" class="back-link" data-sw="← Rudi kwenye tovuti">← Back to site</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="sw">SW</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="feedback-wrap">
+    <h1 data-sw="Tungependa kusikia kutoka kwako">We'd love to hear from you</h1>
+    <p class="feedback-intro" data-sw="Tuambie kuhusu uzoefu wako, toa pendekezo, au utujulishe kama kuna tatizo. Acha namba yako ya simu nasi tutawasiliana nawe.">
+      Tell us about your experience, share a suggestion, or let us know if something went wrong.
+      Leave your phone number and we'll get back to you.
+    </p>
+
+    <form class="feedback-form" action="https://formspree.io/f/your-form-id" method="POST">
+      <div class="field">
+        <label for="name" data-sw="Jina lako">Your name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone" data-sw="Namba ya simu">Phone number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+254 7XX XXX XXX" required>
+      </div>
+
+      <div class="field">
+        <label for="type" data-sw="Ni kuhusu nini?">What is this about?</label>
+        <select id="type" name="type" required>
+          <option value="Feedback" data-sw="Maoni">Feedback</option>
+          <option value="Complaint" data-sw="Malalamiko">Complaint</option>
+          <option value="Compliment" data-sw="Pongezi">Compliment</option>
+          <option value="Suggestion" data-sw="Pendekezo">Suggestion</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message" data-sw="Ujumbe wako">Your message</label>
+        <textarea id="message" name="message" required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" data-sw="Tuma Maoni">Send Feedback</button>
+    </form>
+
+    <p class="note" data-sw="Maelezo yako yatatumika tu kukufikia kuhusu ujumbe huu.">Your details are only used to contact you about this message.</p>
+  </main>
+
+  <script>
+    (function () {
+      var textEls = document.querySelectorAll('[data-sw]');
+      var buttons = document.querySelectorAll('[data-set-lang]');
+
+      // Save the English text before anything changes
+      textEls.forEach(function (el) { el.dataset.en = el.textContent.trim(); });
+
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        textEls.forEach(function (el) {
+          el.textContent = lang === 'sw' ? el.dataset.sw : el.dataset.en;
+        });
+        buttons.forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.setLang === lang);
+        });
+        try { localStorage.setItem('breezeLang', lang); } catch (e) {}
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.dataset.setLang); });
+      });
+
+      // Remember the language chosen on the main site
+      var saved = null;
+      try { saved = localStorage.getItem('breezeLang'); } catch (e) {}
+      if (saved === 'sw') setLang('sw');
+    })();
+  </script>
+
+</body>
+</html>
