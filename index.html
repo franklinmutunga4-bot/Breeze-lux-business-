@@ -349,7 +349,9 @@
       transform: translateX(-100%);
       transition: transform 0.35s ease;
       overflow-y: auto;
-      z-index: 50;
+      z-index: 1000;
+      pointer-events: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .mobile-menu a {
@@ -377,6 +379,7 @@
 
     .menu-toggle:checked ~ .mobile-menu {
       transform: translateX(0);
+      pointer-events: auto;
     }
 
     #search-toggle:checked ~ .mobile-menu,
