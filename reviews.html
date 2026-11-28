@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#574d50">
+  <title>Customer Reviews | Breeze Lux</title>
+  <style>
+    :root { --bg:#574d50; --navy:#0b2545; --aqua:#7fd8d0; --white:#fff; --ink:#3a3335; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; font-family:Arial,sans-serif; background:#f4f1f2; color:var(--ink); }
+    header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.25rem; background:var(--bg); color:var(--white); }
+    .logo { color:var(--white); text-decoration:none; font-size:1.45rem; font-weight:800; }
+    .header-actions { display:flex; align-items:center; gap:1rem; }
+    .back { color:var(--aqua); text-decoration:none; font-size:.9rem; }
+    .lang { display:flex; overflow:hidden; border:1px solid rgba(255,255,255,.55); border-radius:99px; }
+    .lang button { border:0; padding:.4rem .65rem; color:#fff; background:transparent; font-weight:700; cursor:pointer; }
+    .lang button.active { background:var(--aqua); color:var(--navy); }
+    main { width:min(900px, calc(100% - 2rem)); margin:0 auto; padding:4rem 0 5rem; }
+    .eyebrow { color:#527c78; font-size:.78rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; margin-bottom:.8rem; }
+    h1 { color:var(--navy); font-size:clamp(2rem,6vw,3rem); margin-bottom:.8rem; }
+    .intro { max-width:650px; color:#6b6265; line-height:1.7; }
+    .review-panel { margin-top:2rem; padding:2rem; background:#fff; border:1px solid #e7e0e2; border-radius:20px; box-shadow:0 12px 32px rgba(11,37,69,.06); text-align:center; }
+    .stars { color:#c49b45; font-size:1.7rem; letter-spacing:.15em; margin-bottom:1rem; }
+    .review-panel h2 { color:var(--navy); font-size:1.3rem; margin-bottom:.7rem; }
+    .review-panel p { color:#6b6265; line-height:1.65; max-width:580px; margin:0 auto; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; margin-top:1.5rem; }
+    .btn { display:inline-block; padding:.85rem 1.2rem; border-radius:99px; background:var(--navy); color:#fff; text-decoration:none; font-weight:700; }
+    .btn.secondary { background:#e7f5f3; color:var(--navy); }
+    footer { padding:1.5rem; text-align:center; color:#766d70; font-size:.85rem; }
+    @media(max-width:480px) { header { padding:.9rem 1rem; } .logo { font-size:1.2rem; } .header-actions { gap:.6rem; } .back { font-size:.8rem; } main { padding-top:3rem; } .review-panel { padding:1.5rem 1rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Breeze Lux</a>
+    <div class="header-actions">
+      <a class="back" href="index.html" data-sw="← Rudi nyumbani">← Home</a>
+      <div class="lang" aria-label="Language">
+        <button type="button" class="active" data-lang="en">EN</button>
+        <button type="button" data-lang="sw">SW</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow" data-sw="Sauti za Wateja">CUSTOMER VOICES</p>
+    <h1 data-sw="Maoni ya Wateja">Customer Reviews</h1>
+    <p class="intro" data-sw="Maoni ya kweli kutoka kwa wateja hutusaidia kuboresha huduma zetu na kuwasaidia wengine kuchagua kwa uhakika.">Honest feedback from customers helps us improve our service and helps others choose with confidence.</p>
+    <section class="review-panel" aria-live="polite">
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <h2 data-sw="Maoni ya Wateja Yataonekana Hapa">Customer reviews will appear here</h2>
+      <p data-sw="Bado hatujaweka maoni ya wateja kwenye ukurasa huu. Tunapokea maoni halisi kutoka kwa wateja wetu na tutayaonyesha hapa kwa idhini yao.">We haven't published customer reviews on this page yet. We only share genuine customer feedback with the customer's permission.</p>
+      <div class="actions">
+        <a class="btn" href="feedback.html" data-sw="Shiriki Maoni Yako">Share Your Feedback</a>
+        <a class="btn secondary" href="index.html#pricing" data-sw="Angalia Bei">View Pricing</a>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Breeze Lux. <span data-sw="Haki zote zimehifadhiwa.">All rights reserved.</span></footer>
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('[data-lang]');
+      var translatable = document.querySelectorAll('[data-sw]');
+      translatable.forEach(function (el) { el.dataset.en = el.textContent; });
+      function setLanguage(lang) {
+        document.documentElement.lang = lang;
+        translatable.forEach(function (el) { el.textContent = lang === 'sw' ? el.dataset.sw : el.dataset.en; });
+        buttons.forEach(function (button) { button.classList.toggle('active', button.dataset.lang === lang); });
+        try { localStorage.setItem('breezeLang', lang); } catch (e) {}
+      }
+      buttons.forEach(function (button) { button.addEventListener('click', function () { setLanguage(button.dataset.lang); }); });
+      var saved = null;
+      try { saved = localStorage.getItem('breezeLang'); } catch (e) {}
+      if (saved === 'sw') setLanguage('sw');
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
