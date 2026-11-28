@@ -1200,6 +1200,33 @@
         toggles.forEach(function (t) { t.checked = false; });
       }
 
+      // Handle these two mobile-menu destinations explicitly.
+      // This avoids the drawer closing mid-tap before the browser follows the link.
+      var mobileMenu = document.querySelector('.mobile-menu');
+      if (mobileMenu) {
+        mobileMenu.querySelectorAll('a[href="#pricing"], a[href="reviews.html"]').forEach(function (link) {
+          link.addEventListener('click', function (event) {
+            event.preventDefault();
+            var destination = link.getAttribute('href');
+            closeAll();
+
+            if (destination === '#pricing') {
+              window.setTimeout(function () {
+                var pricingSection = document.getElementById('pricing');
+                if (pricingSection) {
+                  pricingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  history.replaceState(null, '', '#pricing');
+                }
+              }, 80);
+            } else {
+              window.setTimeout(function () {
+                window.location.href = new URL('./reviews.html', window.location.href).href;
+              }, 80);
+            }
+          });
+        });
+      }
+
       // When one window opens, close the others
       toggles.forEach(function (t) {
         t.addEventListener('change', function () {
