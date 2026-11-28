@@ -38,6 +38,22 @@
       justify-content: space-between;
       gap: 1rem;
       padding: 0.9rem 1.25rem;
+      max-height: 120px;
+      overflow: hidden;
+      opacity: 1;
+      transition:
+        max-height 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        padding 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 180ms ease;
+    }
+
+    /* Collapse only the utility row; keep the main navigation steady. */
+    .site-header.is-compact .top-bar {
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .top-contact {
@@ -883,7 +899,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .service-card {
+      .service-card,
+      .top-bar {
         transition: none;
       }
     }
@@ -1237,6 +1254,50 @@
       window.addEventListener('scroll', request, { passive: true });
       window.addEventListener('resize', request);
       update();
+    })();
+  </script>
+
+  <script>
+    // Smoothly collapse the contact/language row on downward scroll.
+    (function () {
+      var header = document.querySelector('.site-header');
+      if (!header) return;
+
+      var lastY = window.scrollY || 0;
+      var framePending = false;
+      var compact = false;
+
+      function applyScrollDirection() {
+        var currentY = Math.max(0, window.scrollY || 0);
+        var difference = currentY - lastY;
+
+        if (currentY < 40) {
+          if (compact) {
+            header.classList.remove('is-compact');
+            compact = false;
+          }
+        } else if (difference > 4 && currentY > 100) {
+          if (!compact) {
+            header.classList.add('is-compact');
+            compact = true;
+          }
+        } else if (difference < -4) {
+          if (compact) {
+            header.classList.remove('is-compact');
+            compact = false;
+          }
+        }
+
+        lastY = currentY;
+        framePending = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!framePending) {
+          framePending = true;
+          window.requestAnimationFrame(applyScrollDirection);
+        }
+      }, { passive: true });
     })();
   </script>
 
