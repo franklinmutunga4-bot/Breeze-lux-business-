@@ -513,6 +513,26 @@
       scroll-margin-top: 90px;
     }
 
+    /* ---------- Pricing ---------- */
+    .pricing {
+      padding: 4.5rem 1.25rem;
+      background: #f4f1f2;
+      color: var(--text-dark);
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .pricing-inner { max-width: 900px; margin: 0 auto; }
+    .pricing h2 { color: var(--navy); font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: .7rem; }
+    .pricing-intro { color: #6b6265; line-height: 1.6; margin: 0 auto 2rem; max-width: 620px; }
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; text-align: left; }
+    .price-card { background: #fff; border: 1px solid #e7e0e2; border-radius: 18px; padding: 1.5rem; box-shadow: 0 10px 28px rgba(11,37,69,.07); }
+    .price-card h3 { color: var(--navy); font-size: 1.1rem; line-height: 1.4; margin-bottom: .65rem; }
+    .price-card .price { color: #315e5a; font-size: 2rem; font-weight: 800; margin: .5rem 0; }
+    .price-card .unit { color: #6b6265; font-size: .9rem; }
+    .pricing-note { margin-top: 1.5rem; color: #6b6265; font-size: .9rem; line-height: 1.6; }
+    .pricing-cta { display: inline-block; margin-top: 1.5rem; padding: .9rem 1.4rem; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; }
+    .pricing-cta:hover { background: #173c67; }
+
     /* ---------- Hero ---------- */
     .hero {
       position: relative;
@@ -1016,7 +1036,7 @@
       <a href="#services" data-sw="Huduma">Services</a>
       <a href="#pricing" data-sw="Bei">Pricing</a>
       <a href="how-it-works.html" data-sw="Jinsi Inavyofanya Kazi">How It Works</a>
-      <a href="#reviews" data-sw="Maoni">Reviews</a>
+      <a href="reviews.html" data-sw="Maoni">Reviews</a>
       <a href="#faq" data-sw="Maswali">FAQ</a>
       <a href="feedback.html" data-sw="Maoni na Malalamiko">Feedback</a>
       <a href="booking.html" class="mobile-book" data-sw="Omba Kuchukuliwa">Book a Pickup</a>
@@ -1089,6 +1109,27 @@
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="pricing-inner">
+      <h2 data-sw="Bei za Huduma">Simple, Clear Pricing</h2>
+      <p class="pricing-intro" data-sw="Chagua huduma inayokufaa. Bei zinakokotolewa kwa kila kilo ya nguo.">Choose the laundry service that suits you. Prices are charged per kilogram of clothing.</p>
+      <div class="price-grid">
+        <article class="price-card">
+          <h3 data-sw="Kuosha na Kukausha">Washing &amp; Drying</h3>
+          <p class="price">KSh 100</p>
+          <p class="unit" data-sw="kwa kilo 1">per 1 kg</p>
+        </article>
+        <article class="price-card">
+          <h3 data-sw="Kuosha, Kukausha na Kupiga Pasi">Washing, Drying &amp; Ironing</h3>
+          <p class="price">KSh 150</p>
+          <p class="unit" data-sw="kwa kilo 1">per 1 kg</p>
+        </article>
+      </div>
+      <p class="pricing-note" data-sw="Bei ni kwa kila kilo. Kwa huduma maalum au vitu vikubwa, wasiliana nasi kuthibitisha bei kabla ya kuweka oda.">Prices are per kilogram. For special-care items or bulky household items, contact us to confirm the price before booking.</p>
+      <a class="pricing-cta" href="booking.html" data-sw="Weka Oda">Book a Pickup</a>
     </div>
   </section>
 
