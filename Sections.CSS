@@ -1,0 +1,336 @@
+/* ===== Pricing section (home page) ===== */
+.pricing {
+  padding: 5rem 1.25rem;
+  background: #f4f1f2;
+  color: var(--text-dark);
+  font-family: Arial, sans-serif;
+}
+
+.pricing-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pricing-heading {
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.pricing-eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #13677a;
+  margin-bottom: 0.6rem;
+}
+
+.pricing h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+}
+
+.pricing-intro {
+  color: #6b6265;
+  line-height: 1.7;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem 1.6rem;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(11, 37, 69, 0.13);
+}
+
+.price-card.featured {
+  background: var(--navy);
+}
+
+.price-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  color: var(--navy);
+  margin-bottom: 0.6rem;
+}
+
+.price-card.featured .price-name {
+  color: var(--white);
+}
+
+.price-amount {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #13677a;
+}
+
+.price-card.featured .price-amount {
+  color: var(--aqua);
+}
+
+.price-unit {
+  font-size: 0.95rem;
+  color: #6b6265;
+  margin: 0.3rem 0 1rem;
+}
+
+.price-card.featured .price-unit {
+  color: #c9d6e0;
+}
+
+.price-desc {
+  color: #6b6265;
+  line-height: 1.6;
+  margin-bottom: 1.4rem;
+}
+
+.price-card.featured .price-desc {
+  color: #dbe5ec;
+}
+
+.price-btn {
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  background: var(--aqua);
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.price-card.featured .price-btn {
+  background: var(--white);
+}
+
+.pricing-note {
+  margin-top: 1.4rem;
+  text-align: center;
+  color: #6b6265;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 720px) {
+  .pricing {
+    padding: 6rem 2rem;
+  }
+
+  .price-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===== Reviews page ===== */
+.reviews-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  font-family: Arial, sans-serif;
+  color: var(--text-dark);
+}
+
+.reviews-eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #13677a;
+  margin-bottom: 0.6rem;
+}
+
+.reviews-page h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+}
+
+.reviews-intro {
+  color: #6b6265;
+  line-height: 1.7;
+  max-width: 620px;
+  margin-bottom: 2.2rem;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.review-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.7rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(11, 37, 69, 0.13);
+}
+
+.stars {
+  color: #d9a441;
+  letter-spacing: 0.12em;
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+}
+
+.review-quote {
+  color: var(--text-dark);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.review-meta {
+  color: #6b6265;
+  font-size: 0.9rem;
+}
+
+.review-meta strong {
+  color: var(--navy);
+}
+
+.reviews-cta {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.reviews-cta a {
+  display: inline-block;
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (min-width: 720px) {
+  .review-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.reviews-state {
+  color: #6b6265;
+  padding: 1rem 0;
+}
+
+.reviews-empty {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+}
+
+.reviews-empty p {
+  color: #6b6265;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+.reviews-empty a {
+  display: inline-block;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  background: var(--aqua);
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.reviews-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+.reviews-cta .reviews-cta-alt {
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+}
+
+/* ===== Proudly Nakuru strip (home page) ===== */
+.nakuru {
+  padding: 4rem 1.25rem;
+  background: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+.nakuru-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.8rem;
+  align-items: center;
+}
+
+.nakuru-art {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 16px;
+  background: #eaf8f6;
+  justify-self: center;
+}
+
+.nakuru-eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #13677a;
+  margin-bottom: 0.6rem;
+}
+
+.nakuru h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+}
+
+.nakuru p {
+  color: #6b6265;
+  line-height: 1.7;
+}
+
+@media (min-width: 720px) {
+  .nakuru {
+    padding: 5rem 2rem;
+  }
+
+  .nakuru-wrap {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+  }
+}
